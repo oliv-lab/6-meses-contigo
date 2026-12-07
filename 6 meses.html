@@ -1,0 +1,594 @@
+<!<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6 Meses Contigo ❤️</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(180deg, #071528 0%, #0d2542 50%, #12335c 100%);
+    color: #d6e8f7;
+    line-height: 1.6;
+    padding: 30px 15px;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  
+  /* NIEVE */
+  .snow-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .snowflake {
+    position: absolute;
+    color: #c9e4fa;
+    animation: fall linear forwards;
+    text-shadow: 0 0 8px rgba(180, 220, 255, 0.7);
+    user-select: none;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    90% { opacity: 0.9; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* CARTA */
+  .letter {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    margin: 0 auto;
+    background: rgba(8, 26, 48, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(120, 200, 255, 0.3);
+    border-radius: 24px;
+    padding: 40px 25px;
+    box-shadow: 0 0 50px rgba(60, 140, 220, 0.2), inset 0 0 30px rgba(40, 100, 170, 0.1);
+  }
+  
+  h1 {
+    text-align: center;
+    font-size: 1.6rem;
+    color: #b5ddff;
+    text-shadow: 0 0 15px rgba(130, 200, 255, 0.6);
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    line-height: 1.3;
+  }
+
+  /* CONTADORES */
+  .counters-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 35px;
+  }
+  .counter-card {
+    background: linear-gradient(135deg, rgba(25, 65, 110, 0.6), rgba(15, 42, 78, 0.6));
+    border: 1px solid rgba(130, 200, 255, 0.4);
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .counter-title {
+    font-size: 0.75rem;
+    color: #8fc8ee;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+  .time-blocks {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .time-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 50px;
+  }
+  .time-num {
+    font-size: 1.8rem;
+    color: #ffffff;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(160, 215, 255, 0.9);
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1;
+  }
+  .time-label {
+    font-size: 0.65rem;
+    color: #a8d8ff;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* MARCOS DE FOTOS CON HILO BLANCO */
+  .image-frame {
+    position: relative;
+    display: block;
+    margin: 35px auto;
+    width: 90%; 
+    max-width: 360px;
+    padding: 8px; /* Espacio para que el hilo respire */
+    background: linear-gradient(135deg, rgba(30, 75, 125, 0.9), rgba(15, 42, 78, 0.9));
+    border-radius: 40px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(80, 160, 240, 0.2);
+    transition: transform 0.3s ease;
+  }
+
+  .image-frame:hover {
+    transform: translateY(-3px);
+  }
+
+  .image-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 32px; /* Bordes de la imagen */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* AQUÍ SE CREA EL HILO BLANCO */
+  .image-frame::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    right: 4px;
+    border: 1.5px solid rgba(255, 255, 255, 0.85); /* El color y grosor del hilo */
+    border-radius: 36px; /* Sigue la curva del marco */
+    pointer-events: none; /* Para que no estorbe al tocar */
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.3), 0 0 10px rgba(255, 255, 255, 0.2); /* Brillo de hilo de plata */
+  }
+
+  /* COPOS DE NIEVE EN LAS ESQUINAS */
+  .snow-corner {
+    position: absolute;
+    color: #e0f2ff;
+    font-size: 1.1rem;
+    text-shadow: 0 0 8px rgba(180, 220, 255, 1), 0 0 15px rgba(100, 180, 255, 0.8);
+    z-index: 10;
+    line-height: 1;
+  }
+  
+  /* Ajuste de posición de los copos para que el hilo pase por detrás de ellos */
+  .snow-corner.tl { top: -4px; left: -4px; }
+  .snow-corner.tr { top: -4px; right: -4px; }
+  .snow-corner.bl { bottom: -4px; left: -4px; }
+  .snow-corner.br { bottom: -4px; right: -4px; }
+
+  .main-frame {
+    max-width: 400px;
+    border-radius: 50px;
+    border: 1px solid rgba(180, 220, 255, 0.5);
+    box-shadow: 0 0 30px rgba(120, 190, 250, 0.3);
+  }
+  .main-frame img {
+    border-radius: 42px;
+  }
+  .main-frame::after {
+    border-radius: 46px;
+    border: 2px solid rgba(255, 255, 255, 0.9); /* El principal tiene el hilo un poquito más grueso */
+  }
+
+  /* TEXTO */
+  p {
+    margin-bottom: 15px;
+    text-align: justify;
+    color: #cde3f5;
+    font-size: 0.92rem;
+  }
+  
+  .divider {
+    text-align: center;
+    margin: 30px 0;
+    color: #7bb8e0;
+    font-size: 1rem;
+    letter-spacing: 10px;
+    text-shadow: 0 0 10px rgba(120, 190, 250, 0.5);
+  }
+
+  /* MÚSICA */
+  .song-box {
+    background: linear-gradient(135deg, rgba(20, 55, 95, 0.85), rgba(12, 35, 65, 0.85));
+    border: 1px solid rgba(130, 200, 255, 0.4);
+    border-radius: 16px;
+    padding: 18px;
+    margin: 25px 0;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(80, 160, 240, 0.15);
+  }
+  .song-title {
+    color: #b5ddff;
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+  .song-link {
+    color: #7bb8e0;
+    text-decoration: underline;
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.85rem;
+  }
+  iframe { width: 100%; border-radius: 12px; }
+
+  /* CIERRE */
+  .closing {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #b5ddff;
+    margin-top: 30px;
+    line-height: 1.8;
+    text-shadow: 0 0 10px rgba(130, 200, 255, 0.4);
+  }
+  .heart {
+    color: #ff8fb3;
+    font-size: 1.1rem;
+    animation: pulse 2s infinite;
+    display: inline-block;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  @media (max-width: 600px) {
+    .letter { padding: 25px 15px; border-radius: 18px; }
+    h1 { font-size: 1.4rem; }
+    .time-blocks { gap: 5px; }
+    .time-block { min-width: 40px; }
+    .time-num { font-size: 1.5rem; }
+    .time-label { font-size: 0.6rem; }
+    p { font-size: 0.9rem; }
+    .image-frame { width: 100%; max-width: 320px; } 
+  }
+</style>
+</head>
+<body>
+
+<div class="snow-container" id="snow"></div>
+
+<div class="letter">
+
+  <h1>❄ 6 MESES CONTIGO, MI AMOR ❄</h1>
+
+  <!-- CONTADORES -->
+  <div class="counters-container">
+    <div class="counter-card">
+      <div class="counter-title">Desde que nos conocimos (19/03/2026)</div>
+      <div class="time-blocks">
+        <div class="time-block"><span class="time-num" id="met-d">0</span><span class="time-label">Días</span></div>
+        <div class="time-block"><span class="time-num" id="met-h">0</span><span class="time-label">Hrs</span></div>
+        <div class="time-block"><span class="time-num" id="met-m">0</span><span class="time-label">Min</span></div>
+        <div class="time-block"><span class="time-num" id="met-s">0</span><span class="time-label">Seg</span></div>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <div class="counter-title">Desde que somos novias (07/06/2026)</div>
+      <div class="time-blocks">
+        <div class="time-block"><span class="time-num" id="nov-d">0</span><span class="time-label">Días</span></div>
+        <div class="time-block"><span class="time-num" id="nov-h">0</span><span class="time-label">Hrs</span></div>
+        <div class="time-block"><span class="time-num" id="nov-m">0</span><span class="time-label">Min</span></div>
+        <div class="time-block"><span class="time-num" id="nov-s">0</span><span class="time-label">Seg</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOTO PRINCIPAL: SOL Y LUNA -->
+  <div class="image-frame main-frame">
+    <span class="snow-corner tl">❄</span>
+    <span class="snow-corner tr">❅</span>
+    <span class="snow-corner bl">❆</span>
+    <span class="snow-corner br">❄</span>
+    <img src="Nosotras.png" alt="El sol y la luna, tú y yo">
+  </div>
+
+  <p>Seis meses. Seis meses desde que tengo la suerte de llamarte MI novia (aún sigue siendo algo irreal), de compartir mis días contigo y de tener a una persona tan maravillosa en mi vida. Y si hay algo que tengo completamente claro después de todo este tiempo, es que me enamoré de ti mucho más de lo que alguna vez imaginé que podría hacerlo.</p>
+
+  <p>A veces pienso en cómo comenzó todo y me resulta increíble recordar a aquellas dos personas que apenas estaban empezando a conocerse. Recuerdo que al principio estaba bastante asustada. Me daba miedo la distancia, me daba miedo volver a enamorarme y, sobre todo, me daba miedo hacerlo de alguien a quien creía que jamás podría gustarle. No quería volver a pasar por ciertas cosas, no quería ilusionarme para después terminar decepcionada. Sin embargo, apareciste tú y, poco a poco, empezaste a convertirte en alguien de quien simplemente no podía dejar de pensar.</p>
+
+  <p>Recuerdo que constantemente intentaba descubrir si existía alguna posibilidad contigo. Siempre estaba coqueteando, molestándote o haciendo comentarios para ver cómo reaccionabas, si te incomodabas o si terminabas alejándote de mí. Muchas veces incluso me reclamaba a mí misma porque pensaba que podía estar molestándote. Hacía cosas que no eran propias de mí y después intentaba convencerme de que simplemente esa era mi personalidad. Te ponía apodos, te prestaba más atención de la normal y buscaba cualquier excusa para seguir hablándote.</p>
+
+  <p>Y es que yo no suelo ser así. No me gusta hablar con las personas durante tanto tiempo, no me gusta tener que buscar constantemente temas de conversación y mucho menos soy alguien que se esfuerza tanto por mantener una conversación. Pero contigo era diferente. Contigo no me importaba si teníamos que hablar de cualquier estupidez con tal de seguir hablando. Podíamos pasar horas debatiendo sobre distintos temas y yo siempre quería saber qué pensabas, qué opinabas y qué tenías para decirme.</p>
+
+  <p>Incluso recuerdo aquella vez que terminamos hablando sobre Peppa Pig, sobre la homofobia, sobre manhwas, sobre distintos temas con tal de no dejar morir la conversación. Y me parece tan bonito que algo tan insignificante se haya convertido en uno de mis recuerdos favoritos. Estábamos en un grupo LLENO de personas y, aun así, yo solamente esperaba a una. Solo quería hablar contigo, solo te mencionaba a ti y prácticamente ignoraba todo lo demás, incluso una de las cosas que más valoro: mi hora de dormir. Todo por tener un ratito más contigo… a pesar de lo mucho que odiaba hablar por grupos, con tal de poder hablar un poco contigo eso no me importaba.</p>
+
+  <p>Me despertaba esperando tus mensajes, se me iba toda la vergüenza cuando hablaba contigo y constantemente pensaba en cosas que podría contarte después. Intentaba controlar mi intensidad para no asustarte, pero creo que nunca fui demasiado buena en eso. Simplemente quería conocerte más, quería descubrir cada parte de ti y encontrar nuevas razones para seguir acercándome.</p>
+
+  <p>Y vaya que las encontré.</p>
+
+  <div class="divider">❄ ❅ ❄</div>
+
+  <p>No sé exactamente en qué momento pasaste de ser una persona que me llamaba muchísimo la atención a convertirte en alguien tan importante para mí. Supongo que no fue un único momento. Fue día tras día, conversación tras conversación, con cada debate, cada broma, cada historia y cada pequeña cosa que me permitías conocer de ti.</p>
+
+  <p>Me enamoré de ti día a día. Todo lo que hacías me gustaba, todo lo que decías me interesaba y cada día que te involucraba terminaba convirtiéndose en uno de mis días favoritos. Y lo siguen siendo.</p>
+
+  <p>Comparado con el principio, hoy sé que te amo muchísimo más. Porque tuve la oportunidad de conocerte, de descubrir quién eres realmente y de enamorarme no solamente de lo que veía al principio, sino también de todas esas pequeñas partes de ti que fui descubriendo con el tiempo. Sé también que lo que siento ahora y el tiempo que llevamos juntas no es nada comparado a lo que seguiré sintiendo y al tiempo que nos espera juntas… porque mi amor por ti no hace más que crecer y evolucionar.</p>
+
+  <p>Eres una persona increíble y admirable. Me encanta tu forma de ser, lo divertida que eres, lo comprensiva, lo amorosa y lo tierna que puedes llegar a ser, aunque no lo creas. También esa parte algo enojona tuya y esa frialdad que puedes tener con los demás. Me parece precioso que, siendo alguien que puede ser tan "fría" con el mundo, conmigo seas capaz de demostrar una calidez tan impresionante.</p>
+
+  <p>Amo cada parte de tu ser… aunque tal vez tengas muchas inseguridades yo no puedo dejar de ver a esta hermosa persona que conozco… que también puede ser increíblemente sensible e intente ocultarlo y demostrarse dura y fuerte… y sí, eres fuerte pero también puedes ser sensible y eso no me parece mal, me gusta que conmigo suelas bajar la guardia y mostrarte tal como eres.</p>
+
+  <p>Amo que tengas siempre palabras tan hermosas para decirme. Me encanta la forma en que te expresas, que me hace saber que cada palabra realmente sale de tu corazón. Y no sabes cuánto valoro eso. Me encanta escucharte, leerte y descubrir todas esas maneras tan bonitas que tienes de demostrarme tus sentimientos.</p>
+
+  <p>También me hiciste descubrir algo que antes me costaba muchísimo creer: que puedo ser amada, que tengo valor y que hay alguien que puede verme de una manera tan bonita. Me has hecho sentir especial de tantas formas que probablemente ni siquiera eres consciente de todas ellas. Y quiero que sepas que cada detalle tuyo, por pequeño que parezca, significa muchísimo para mí.</p>
+
+  <p>Me encanta compartir historias contigo, hablar de estupideces, debatir sobre cualquier cosa y simplemente pasar tiempo juntas. Me encanta cuando sacas tu personalidad premium xd, cuando me cuentas chistes, cuando cantas y cuando dices cualquier tontería que termina haciéndome reír. Me encanta esa confianza que hemos construido, esa que a veces hace que hablemos tanto y con tanta naturalidad que por un momento olvido que estoy hablando con la persona de la que estoy enamorada.</p>
+
+  <p>Y entonces, de repente, vuelven esos nervios. Me doy cuenta de que eres tú, mi novia, la persona que me gusta, la persona a la que amo y con quien quiero compartir mi vida. Y es tan bonito volver a sentir esas mariposas incluso después de todo este tiempo.</p>
+
+  <p>Amo cada parte de ti. Amo cómo te ves, amo tu voz, amo tu forma de reír y amo escucharte hablar. Hacer llamadas contigo fue una de las experiencias más increíbles para mí. Todavía hay veces en las que me pongo nerviosa cuando escucho que me dices cosas lindas, cuando escucho tu voz o cuando simplemente recuerdo que eres real, que estás ahí y que, aunque ahora nos separen tantos kilómetros, algún día voy a poder tenerte frente a mí.</p>
+
+  <p>Porque sí, mi amor, yo pienso en nosotras. Pienso en nuestro futuro tal vez demasiado, tal vez tanto que podría agobiarte, en todas las cosas que todavía nos quedan por vivir y en lo increíble que será cuando finalmente podamos estar juntas.</p>
+
+  <div class="divider">❄ ❅ ❄</div>
+
+  <p>Hay algo que siempre me ha gustado de nosotras y es que, incluso cuando hablamos de cosas que parecen insignificantes, yo encuentro una razón para ser feliz. No necesito que hagamos algo extraordinario para disfrutar de tu compañía. A veces basta con que me cuentes cómo estuvo tu día, que me hables de algo que viste o que simplemente aparezcas para que mi día sea muchísimo mejor.</p>
+
+  <p>Y ahora personajes que me recuerdan a nosotras, siempre pienso en Bakugo y Deku. Me encanta la admiración tan profunda que existe entre ellos, la manera en que sus sentimientos y su historia están tan conectados. Pienso en cómo Bakugo siempre buscó estar a la altura de alguien a quien admiraba tanto, y creo que entiendo un poquito ese sentimiento. Yo también quiero estar a tu altura, quiero admirarte, apoyarte y seguir encontrando motivos para sentirme orgullosa de ti. Y, al igual que Izuku, creo que me volvería loca si alguien te hiciera daño. Porque me importas muchísimo, mi amor. Mucho más de lo que a veces puedo expresar.</p>
+
+  <!-- IMAGEN 2: BAKUGO Y DEKU -->
+  <div class="image-frame">
+    <span class="snow-corner tl">❄</span>
+    <span class="snow-corner tr">❅</span>
+    <span class="snow-corner bl">❆</span>
+    <span class="snow-corner br">❄</span>
+    <img src="Bkdk.jpg" alt="Bakugo y Deku">
+  </div>
+
+  <p>Me importa tu salud, me importa lo que haces, dónde estás, qué cosas te hicieron sentir mal y cuáles consiguieron hacerte feliz. Me importa saber si descansaste bien, si comiste, si estás teniendo un buen día o si hay algo que te preocupa. Incluso cuando tú misma no pareces darle demasiada importancia a esas cosas, para mí sí la tienen. Quiero conocer cada parte de tus días, incluso aquellas que consideres insignificantes.</p>
+
+  <p>Al igual que Ilya y Shane, eres alguien muy especial para mí. Eres esa persona que al principio me daba miedo amar, pero que ahora me resulta impensable no hacerlo. Ya eres parte de mi vida, de mis pensamientos, de mis planes y de prácticamente todo lo que imagino cuando pienso en el futuro.</p>
+
+  <!-- IMAGEN 1: ILYA Y SHANE -->
+  <div class="image-frame">
+    <span class="snow-corner tl">❄</span>
+    <span class="snow-corner tr">❅</span>
+    <span class="snow-corner bl">❆</span>
+    <span class="snow-corner br">❄</span>
+    <img src="Ilya.jpg" alt="Ilya y Shane">
+  </div>
+
+  <p>Mi corazón ya no parece pertenecerme por completo, porque hay una parte enorme de él que lleva tu nombre.</p>
+
+  <p>Y hablando de historias, también pienso muchísimo en nosotras cuando recuerdo a esas parejas que tuvieron que enfrentarse a tantas adversidades para poder estar juntas. Me gusta imaginar que nosotras también tendremos nuestra propia historia, que la distancia no será más que una parte de nuestro comienzo y que algún día podremos mirar atrás y recordar todo esto con una sonrisa.</p>
+
+  <p>Pienso en esos ocho años de espera, en todo lo que tuvieron que atravesar y en cómo, a pesar de las circunstancias, terminaron encontrando su lugar juntos. Me gusta pensar que nosotras también seremos fuertes, que tendremos nuestra oportunidad y que llegará ese momento en el que ya no tendremos que conformarnos con imaginar cómo sería abrazarnos.</p>
+
+  <p>Y mientras pienso en eso, siempre termino pensando en la misma canción.</p>
+
+  <div class="song-box">
+    <div class="song-title">🎵 Can't Help Falling in Love — Elvis Presley 🎵</div>
+    <iframe src="https://open.spotify.com/embed/track/44AyOl4qVkzS48vBsbNXaC?utm_source=generator&theme=0" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <a class="song-link" href="https://open.spotify.com/track/44AyOl4qVkzS48vBsbNXaC" target="_blank" rel="noopener">Escúchala en Spotify ❄</a>
+  </div>
+
+  <p>No sé cómo explicarte lo mucho que significa para mí imaginarme esa canción sonando mientras finalmente estamos juntas. Me imagino nuestro hogar, nosotras abrazadas, disfrutando de un momento tan sencillo y tan hermoso que probablemente no necesitaríamos nada más. Imagino tu cuerpo junto al mío, nuestras manos entrelazadas, la tranquilidad de saber que ya no tenemos que despedirnos a través de una pantalla y que podemos quedarnos juntas todo el tiempo que queramos.</p>
+
+  <p>Me imagino ese ambiente tranquilo, lleno de amor, en el que por fin podremos disfrutar de todas esas cosas que ahora solamente podemos imaginar.</p>
+
+  <p>Los kilómetros que nos separan algún día serán cero. Y no sabes cuánto deseo que llegue ese momento.</p>
+
+  <p>Quiero compartir contigo las tardes, las noches, los días aburridos y los días extraordinarios. Quiero cocinar contigo, hacer tonterías, discutir sobre qué película ver, escuchar música juntas, abrazarte cuando estés cansada y molestarte cuando estés de mal humor. Quiero vivir todas esas cosas cotidianas que para otras personas pueden parecer normales, pero que para mí serían extraordinarias simplemente porque las estaría viviendo contigo.</p>
+
+  <p>Quiero que tengamos nuestro propio hogar, nuestros espacios, nuestras costumbres y nuestros pequeños momentos. Quiero que podamos despertarnos y saber que la otra está ahí. Quiero mirarte y no tener que imaginar cómo sería tocarte, porque finalmente podré hacerlo.</p>
+
+  <p>Y aunque todavía no sepamos con certeza cómo será nuestro futuro, hay algo que sí sé: quiero construirlo contigo. No sé exactamente qué camino tendremos que recorrer para llegar hasta allí, pero espero que podamos hacerlo juntas.</p>
+
+  <p>Tú eres uno de mis sueños favoritos.</p>
+
+  <div class="divider">❄ ❅ ❄</div>
+
+  <p>También quiero agradecerte por todas las veces que has conseguido iluminar mis días. Eres mi luz, mi mon soleil. Y quizá no entiendas del todo por qué me gusta tanto llamarte así, pero tiene un significado muy especial para mí.</p>
+
+  <p>Es una referencia a uno de mis libros favoritos (decir la palabra referencia siempre me parece muy friki jajajsj, siento que eso usan mucho los otaku) a esa historia en la que Andy iluminó la vida de Edward. Y, de alguna manera, tú hiciste algo parecido conmigo. Llegaste a mi vida y conseguiste iluminar partes de mí que ni siquiera sabía que necesitaban luz.</p>
+
+  <!-- IMAGEN 3: EDWARD Y ANDY -->
+  <div class="image-frame">
+    <span class="snow-corner tl">❄</span>
+    <span class="snow-corner tr">❅</span>
+    <span class="snow-corner bl">❆</span>
+    <span class="snow-corner br">❄</span>
+    <img src="Andy.jpg" alt="Edward y Andy">
+  </div>
+
+  <p>Me hiciste querer imaginar un futuro. Me hiciste querer vivir todas esas experiencias que antes ni siquiera me permitía desear. Recuerdo una frase de esa historia que siempre me ha parecido preciosa: <em>"cualquiera puede morir por amor, pero no cualquiera vive por él."</em></p>
+
+  <p>Y yo quiero vivir por ti, por nosotras y por todo lo que todavía nos espera. Quiero vivir para poder conocer cada versión de ti, para acompañarte en tus logros, para estar cuando las cosas no salgan bien y para disfrutar de todos esos años que espero que tengamos juntas.</p>
+
+  <p>Gracias por hacerme tan inmensamente feliz.</p>
+
+  <p>Gracias por tu apoyo día tras día, por escucharme, por tenerme paciencia y por cada vez que has encontrado una manera de demostrarme que me amas.</p>
+
+  <p>Gracias por la playlist, por cada detalle que preparas pensando en mí, por tus cartas y por aquellas 78 diapositivas que hiciste para mi cumpleaños. ¿Sabes lo especial que fue eso para mí? No solamente por el tiempo que dedicaste, sino porque detrás de cada palabra podía sentir el cariño que pusiste en hacerlo.</p>
+
+  <p>Amo cada una de las canciones que me has dedicado, el collar que tienes. Por eso quiero guardar imágenes de tus palabras y contar detrás de cada una lo que significaron para mí. Porque hay cosas que quizás para ti fueron solamente unas palabras bonitas, pero para mí se convirtieron en recuerdos que quiero conservar durante muchísimo tiempo.</p>
+
+  <p>Amo que pienses en mí cuando escuchas una canción, porque yo hago exactamente lo mismo contigo. Pienso en ti cuando escucho canciones de amor, cuando veo un atardecer bonito o cuando encuentro algo que me parece hermoso. Pienso en ti cuando me levanto y cuando me voy a dormir. Cuando me río de algo, muchas veces lo primero que pienso es que ojalá hubieras estado ahí para reírte conmigo.</p>
+
+  <p>Cuando miro la hora, me pregunto qué estarás haciendo en ese momento. Me pregunto si habrás descansado bien, si estarás ocupada o si quizá también estás pensando en mí. Cuando escucho a alguien decir algo que probablemente dirías tú, automáticamente te recuerdo. Cuando no tengo ganas de comer, a veces imagino cómo me retarías. Y cuando estoy triste, pensar en lo que me dirías consigue hacerme sentir un poquito mejor.</p>
+
+  <p>Incluso cuando no podemos hablar, mi mente sigue encontrando maneras de estar contigo. Pienso en todas las cosas que quiero contarte cuando podamos hablar, en las historias que quiero compartirte y en las tonterías que seguramente terminaremos diciendo.</p>
+
+  <p>Siempre estás en mis pensamientos, corazón. En las cosas grandes y en las más pequeñas. No hay demasiadas cosas bonitas que vea y que no me hagan pensar en ti.</p>
+
+  <p>Eres la persona con la que quiero compartir mis tardes para siempre, eres la protagonista de cada sueño que tengo y quien es la dueña de tantos de mis pensamientos.</p>
+
+  <p>Eres tú. Siempre has sido tú.</p>
+
+  <div class="divider">❄ ❅ ❄</div>
+
+  <p>También quiero que sepas algo: no necesitas cambiar absolutamente nada para ser suficiente para mí. No importa que no te guste mandarme fotos tuyas, porque para mí siempre vas a ser la más hermosa. No importa que a veces no creas que puedes demostrarme tus celos, aunque debo admitir que me encanta cuando lo haces. No importa que pienses que no puedes cumplir todos mis fetiches, caprichos o pequeñas ocurrencias. Tampoco importa que a veces creas que merezco a alguien mejor.</p>
+
+  <p>Yo no estoy buscando a alguien mejor. Te estoy eligiendo a ti.</p>
+
+  <p>Amo a la persona que eres, no a una versión imaginaria que espero que algún día llegues a ser. Amo tus fortalezas y también tus miedos. Amo tu manera de ver la vida, las cosas que odias, cómo me llamas tu estrella y todas esas pequeñas cosas que te hacen ser tú.</p>
+
+  <p>No necesito que seas alguien diferente. Me encanta poder conocerte tal y como eres.</p>
+
+  <p>Y aunque a veces tengamos nuestras diferencias, aunque no siempre entendamos las cosas de la misma manera y aunque haya momentos en los que la distancia se sienta más difícil de lo habitual, nada de eso cambia lo mucho que significas para mí.</p>
+
+  <p>Odio pensar en la posibilidad de una vida en la que no estés. Una vida en la que no pueda contarte mis cosas, en la que no pueda molestarte, escuchar tu voz o compartir contigo cualquier estupidez que se me ocurra. Me resulta impensable imaginar un futuro en el que no seas parte de él.</p>
+
+  <p>Porque eres mi persona favorita, mi lugar seguro, mi estrella y mi mon soleil. Y si no es contigo, siento que me equivoqué de vida y no de amor.</p>
+
+  <div class="divider">❄ ❅ ❄</div>
+
+  <p>Y quiero hablarte también de algo que quizás nunca te expliqué del todo: para mí, decir «te amo» no es algo que se le dice a cualquiera. Siempre he considerado que son palabras que tienen un significado enorme. Pero desde que te conocí sentí que podía decírtelas. Todo fue tan natural, tan espontáneo y tan bonito que, aunque quizá algunas cosas sucedieron rápido, nunca sentí que lo que estaba viviendo contigo fuera insignificante.</p>
+
+  <p>Recuerdo que incluso me daba miedo pensar que podrías ser heterosexual, porque eso era lo que decías. Yo empezaba a ilusionarme y me enojaba conmigo misma por pensar que tal vez simplemente te causaba gracia, que quizá ya tenías a alguien o que todo aquello que yo estaba sintiendo no tenía ninguna posibilidad de convertirse en algo más.</p>
+
+  <p>Si pudiera volver a encontrarme con aquella versión de mí, probablemente le diría que deje de preocuparse tanto. Que esa chica de la que está intentando descubrir si puede enamorarse algún día será su novia. Que sí, que esa persona que tanto espera encontrar entre los mensajes de un grupo terminará convirtiéndose en alguien indispensable para ella.</p>
+
+  <p>Y que no tiene idea de lo feliz que va a llegar a ser.</p>
+
+  <p>Me gustaría que pudieras verte a través de mis ojos, aunque fuera por un momento. Que pudieras comprender lo admirable que eres, lo mucho que vales y lo hermosa que resulta tu forma de ser. Que entendieras que no tienes que hacer algo extraordinario para merecer amor. Que no necesitas ser perfecta ni demostrarme constantemente que eres suficiente.</p>
+
+  <p>Porque yo ya encontré en ti muchísimas razones para enamorarme.</p>
+
+  <p>Y lo más bonito es que todavía quiero seguir descubriéndolas.</p>
+
+  <p>Quiero conocer todas tus versiones, acompañarte en cada etapa y seguir enamorándome de la persona en la que te conviertes con el paso de los años. Quiero seguir escuchando tus historias, tus opiniones, tus quejas, tus chistes y hasta tus debates más absurdos. Quiero que sigamos teniendo conversaciones que empiezan hablando de algo importante y terminan en cualquier estupidez.</p>
+
+  <p>Quiero seguir siendo esa persona a la que le cuentas cómo te fue, con quien compartes tus pensamientos y a quien buscas cuando necesitas un poquito de cariño.</p>
+
+  <p>Quiero que sigamos teniendo aniversarios, que algún día celebremos seis años, diez años y muchísimos más. Quiero que algún día podamos recordar este primer medio año juntas mientras estamos abrazadas en nuestro hogar, escuchando canciones y pensando en lo lejos que llegamos.</p>
+
+  <p>Y cuando llegue ese día, espero poder mirarte y decirte que valió la pena cada kilómetro, cada espera, cada noche en la que anhelaba tus abrazos y cada momento en el que tuve que conformarme con imaginarte a mi lado.</p>
+
+  <p>Porque si algo me han enseñado estos seis meses es que no solamente me enamoré de ti por lo que sentía al principio. Me enamoré todavía más cuando tuve la oportunidad de conocerte de verdad. Cuando descubrí tus maneras de pensar, tus ocurrencias, tus sentimientos, tus fortalezas y tus debilidades.</p>
+
+  <p>Me enamoré de la persona que eres y también de la persona en la que me convierto cuando estoy contigo.</p>
+
+  <p>A veces olvido lo afortunada que soy de tenerte hasta que me detengo a pensar en todo lo que hemos vivido. En cómo dos personas que se conocieron un 19 de marzo terminaron convirtiéndose en novias un 7 de junio. En cómo una conversación cualquiera terminó convirtiéndose en una historia que hoy significa tanto para mí.</p>
+
+  <p>Y si tuviera que volver a elegir, volvería a buscarte entre todas esas personas. Volvería a responderte, volvería a molestarte, volvería a coquetear contigo aunque me diera vergüenza y volvería a ignorar mi hora de dormir por quedarme hablando contigo.</p>
+
+  <p>Volvería a enamorarme de ti.</p>
+
+  <div class="divider">❄ ❅ ❄</div>
+
+  <p>No te amo mucho ni poco, porque mis te amo no tienen un límite, tampoco una medida ni una cantidad exacta. No podría decirte que te amo demasiado, porque eso significa que tiene una medida, esa palabra se queda pequeña para todo lo que siento por ti. Mis te amo son mucho más que eso, son algo que no puedo contar, que no puedo medir y que tampoco sabría explicar del todo. Simplemente te amo.</p>
+
+  <p>Y sabes, tal vez no recuerde ni la mitad de mi vida, tal vez no recuerde ni qué hice ayer, qué almorcé hoy, si comí o no, qué ropa llevaba puesta o incluso qué estaba pensando hace unas horas. Tal vez olvide momentos que alguna vez consideré importantes, conversaciones, lugares, fechas y pequeños detalles de mi día a día. Mi memoria no es perfecta y sé que con el tiempo muchas cosas pueden desaparecer de ella, pero hay algo de lo que estoy segura: jamás podría olvidarte a ti.</p>
+
+  <p>No podría olvidar que exististe en mi vida, que llegaste a formar parte de mis días y que, de alguna manera, comenzaste a ser parte de tantas cosas que hago, pienso y siento. No podría olvidar cómo te conocí, cómo empezamos a hablar, cómo poco a poco te convertiste en alguien tan importante para mí ni todas esas pequeñas cosas que quizás para el resto del mundo no significan demasiado, pero que para mí tienen un valor enorme porque vienen de ti.</p>
+
+  <p>Quiero recordar cada cosa que pueda sobre ti. Tus palabras, tus ocurrencias, tus gustos, tus pequeñas manías, las cosas que te hacen feliz, las que te molestan, tus formas de expresarte, tus cambios de humor, tus risas y hasta esos pequeños detalles que probablemente ni tú misma notas. Quiero guardar todo lo que pueda de ti, no porque tenga miedo de olvidarlo todo, sino porque me gusta saber que tengo tantos motivos para recordarte y que cada uno de ellos significa algo para mí.</p>
+
+  <p>Y también quiero que sepas que yo te elijo a ti, y solamente a ti, día con día. No es una elección que hice una vez y que simplemente quedó ahí, es algo que sigo haciendo, incluso en los días normales, en los días difíciles y en aquellos en los que quizás no todo sea tan bonito. Podrían ponerme a elegir entre cualquier persona que forma parte de mi vida, podrían darme todas las opciones posibles y, sin siquiera tener que pensarlo demasiado, correría hacia ti. Te buscaría entre todas las personas, iría a donde estuvieras y volvería a elegirte. Porque no se trata de que no existan otras personas en el mundo… tal vez aún hay personas que sean importantes para mí, pero jamás se compararán contigo, pues entre todas ellas, eres tú con quien quiero estar.</p>
+
+  <p>No necesito que seas la única persona que exista en mi mundo para saber que eres la persona con la que quiero compartirlo. No necesito comparar lo que siento por ti con lo que podría sentir por alguien más, porque mi corazón ya sabe dónde quiere estar. Y es contigo. Quiero que seas tú quien conozca mis días, mis pensamientos, mis tonterías, mis momentos buenos y también aquellos en los que ni yo misma sé cómo explicarme. Quiero seguir descubriéndote, incluso cuando crea que ya conozco cada parte de ti… aunque sé que no lo hago.</p>
+
+  <p>Y aunque algún día olvide una fecha, una conversación o incluso las palabras exactas que me dijiste, eso no significa que haya olvidado lo que me hiciste sentir. Porque hay cosas que no necesitan permanecer intactas en la memoria para seguir siendo importantes. Hay personas que dejan una marca tan grande en nuestra vida que, incluso si olvidáramos los detalles, seguiríamos sabiendo que fueron especiales. Y tú eres esa persona para mí.</p>
+
+  <p>El espacio y el tiempo en los que entraste en mi vida jamás serán olvidables. No importa cuánto tiempo pase, cuántas cosas cambien o cuántos recuerdos se vuelvan borrosos, siempre habrá una parte de mi historia en la que estarás tú. Y eso no es algo que pueda borrar, reemplazar ni comparar con nada. No eres simplemente alguien a quien conocí en algún momento de mi vida, eres alguien que quiero seguir conociendo en todos los momentos que todavía me quedan por vivir.</p>
+
+  <p>Porque eres el amor de mi vida, mi persona favorita, esa persona hacia la que correría una y otra vez sin importar cuántas opciones tuviera delante. Y no lo digo solamente por lo que siento ahora, sino por todo lo que quiero construir contigo, por todas las cosas que todavía no vivimos y por cada versión de nosotras que aún nos falta conocer. Quiero que algún día podamos mirar hacia atrás y recordar todo lo que tuvimos que atravesar para llegar a donde siempre quisimos estar.</p>
+
+  <p>Así que no, no te amo mucho ni poco. Te amo y no tiene fin, sin saber dónde acaba, sin poder ponerle un número, sin encontrar una palabra que alcance para explicarlo. Te amo en cada recuerdo que guardo, en cada cosa que quiero vivir contigo y en todas esas pequeñas partes de mi vida en las que, sin darme cuenta, termino pensándote. Y si algún día mis recuerdos se nublan, mi memoria me falla, sé que al menos mi corazón seguirá sabiendo quién eres, porque si hay algo que quisiera conservar incluso cuando todo lo demás se vuelva borroso, es el hecho de haberte encontrado a ti. Y si pudiera volver a vivir mi vida desde el principio, con todas las personas que podría conocer y todos los caminos que podría tomar, volvería a querer encontrarte. Volvería a elegirte. Siempre a ti.</p>
+
+  <div class="divider">❄ ❅ ❄</div>
+
+  <p>Feliz seis meses, mi amor. Gracias por estos seis meses de historias, risas, debates, canciones, cartas, nervios, llamadas y muchísimo amor. Gracias por ser mi novia y por permitirme formar parte de tu vida.</p>
+
+  <p>Sé que tal vez muchas de las cosas fueron repetitivas pero quería poder aclararlas lo mejor posible.</p>
+
+  <p>No sé cuántos capítulos tendrá nuestra historia, pero tengo muchísimas ganas de descubrirlos contigo. Espero que estos seis meses sean solamente el comienzo de algo muchísimo más grande y que algún día podamos celebrar todos nuestros sueños cumplidos.</p>
+
+  <p>Te amo. Te amo en tus días buenos y en los difíciles, cuando estás feliz, cuando estás enojada, cuando eres tierna y cuando sacas esa personalidad que solamente tú tienes.</p>
+
+  <p>Te amo cuando me cuentas tus cosas, cuando me haces reír y cuando simplemente estás ahí.</p>
+
+  <p>Te amo por quien eres y por todo lo que significas para mí.</p>
+
+  <p>Y si alguna vez vuelves a preguntarte si eres suficiente para mí, espero que recuerdes esta carta y entiendas que no existe ninguna otra persona con la que quisiera estar escribiendo esta historia.</p>
+
+  <p>Eres tú, corazón.</p>
+
+  <p>Mi estrella, mi mon soleil, mi persona favorita y el amor de mi vida.</p>
+
+  <p>Te amo. Y no me voy a cansar de repetírtelo.</p>
+
+  <div class="closing">
+    Por nuestros seis meses, por los que vendrán<br>
+    y por ese día en el que los 2550 kilómetros<br>
+    finalmente se conviertan en cero.<br><br>
+    <span class="heart">❤</span> Siempre tú y yo <span class="heart">❤</span>
+  </div>
+
+</div>
+
+<script>
+  // ===== CONTADORES EN VIVO =====
+  const dateMet = new Date('2026-03-19T00:00:00').getTime();
+  const dateNovia = new Date('2026-06-07T00:00:00').getTime();
+
+  function updateTimer(targetDate, prefix) {
+    const now = new Date().getTime();
+    const distance = now - targetDate;
+
+    if (distance < 0) return;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById(`${prefix}-d`).textContent = days;
+    document.getElementById(`${prefix}-h`).textContent = hours.toString().padStart(2, '0');
+    document.getElementById(`${prefix}-m`).textContent = minutes.toString().padStart(2, '0');
+    document.getElementById(`${prefix}-s`).textContent = seconds.toString().padStart(2, '0');
+  }
+
+  setInterval(() => {
+    updateTimer(dateMet, 'met');
+    updateTimer(dateNovia, 'nov');
+  }, 1000);
+  
+  updateTimer(dateMet, 'met');
+  updateTimer(dateNovia, 'nov');
+
+
+  // ===== NIEVE CAYENDO =====
+  const snowContainer = document.getElementById('snow');
+  const flakes = ['❄', '❅', '❆', '✦', '•'];
+
+  function createSnowflake() {
+    const flake = document.createElement('div');
+    flake.classList.add('snowflake');
+    flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.fontSize = (8 + Math.random() * 18) + 'px';
+    flake.style.opacity = (0.3 + Math.random() * 0.6).toFixed(2);
+    const duration = 6 + Math.random() * 10;
+    flake.style.animationDuration = duration + 's';
+    flake.style.color = Math.random() > 0.5 ? '#c9e4fa' : '#7bb8e0';
+    snowContainer.appendChild(flake);
+    setTimeout(() => flake.remove(), duration * 1000);
+  }
+
+  for (let i = 0; i < 30; i++) {
+    setTimeout(createSnowflake, i * 100);
+  }
+  setInterval(createSnowflake, 350);
+</script>
+
+</body>
+</html>
